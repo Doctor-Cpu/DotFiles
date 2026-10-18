@@ -1,0 +1,36 @@
+set drawbox
+set cursorpreviewfmt "\033[7m"
+set sixel true
+set previewer ctpv
+set cleaner ctpvclear
+set hidden true
+set info size
+set ratios '2:3:2'
+set scrolloff 10
+
+&ctpv -s $id
+&ctpvquit $id
+
+cmd trash %trash-put "$fx"
+map x trash
+
+map <enter> shell
+
+map a :push %mkdir<space>
+
+cmd open &{{
+	mimetype=$(file --brief --dereference --mime-type $fx)
+	defapp=$(xdg-mime query default $mimetype)
+	case "$defapp" in
+	nvim.desktop)
+        lf -remote "send $id \$nvim $f"
+		;;
+	vim.desktop)
+        lf -remote "send $id \$vim $f"
+		;;
+	*)
+		gio open "$fx">/dev/null 2>&1 &
+	esac
+}}
+
+
