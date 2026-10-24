@@ -1,0 +1,38 @@
+[include]
+path = alias
+path = signing
+path = lfs
+
+[push]
+	autoSetupRemote = 1
+
+[http]
+	postBuffer = 157286400
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[commit]
+	verbose = true
+
+[tag]
+	sort = version:refname
+
+[help]
+	autocorrect = prompt
+
+[advice]
+	detachedHead = false
+
+[column]
+	ui = auto
+
+[branch]
+	sort = -committerdate
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+	renames = true
