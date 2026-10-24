@@ -48,6 +48,8 @@ export PYTHONUSERBASE=$XDG_DATA_HOME/python
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
 export WINEPREFIX="$XDG_DATA_HOME"/wineprefix
 
+# SSH
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
 
 # GNU Replacements
 alias ls="eza -F --icons -a --color=always --hyperlink"
