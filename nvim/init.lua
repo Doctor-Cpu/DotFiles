@@ -122,9 +122,21 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
 vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
 
 -- Formating
+vim.api.nvim_create_autocmd('User', {
+	pattern = 'TSUpdate',
+	callback = function()
+  		require('nvim-treesitter.parsers').kerboscript = {
+    		install_info = { 
+				path = '~/Git/Web/tree-sitter-kerboscript',
+      			queries = 'queries/kerboscript'
+			}
+  	}
+	end
+})
+
 local treesitter = require('nvim-treesitter')
 treesitter.install {
-	"lua", "javascript", "typescript", "html", "bash", "c", "c_sharp", "cmake", "css", "git_config", "git_rebase", "gitattributes", "gitcommit", "gitignore", "ini", "json", "make", "python", "rust", "yaml", "asm", "xml", "glsl"
+	"lua", "javascript", "typescript", "html", "bash", "c", "c_sharp", "cmake", "css", "git_config", "git_rebase", "gitattributes", "gitcommit", "gitignore", "ini", "json", "make", "python", "rust", "yaml", "asm", "xml", "glsl", "kerboscript"
 }
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -276,7 +288,7 @@ require("mason").setup({
     	},
 })
 
-local kos_lsp_dll = os.getenv("HOME") .. "/Documents/CSharp/kerboscript-lsp/KerboscriptLsp/bin/Release/net10.0/KerboscriptLsp.dll"
+local kos_lsp_dll = os.getenv("HOME") .. "/Git/CSharp/kerboscript-lsp/KerboscriptLsp/bin/Release/net10.0/KerboscriptLsp.dll"
 vim.lsp.config("kerboscript_lsp", {
 	cmd = { "dotnet", kos_lsp_dll },
 	filetypes = { "kerboscript" },
