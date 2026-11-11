@@ -54,7 +54,6 @@ export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
 # GNU Replacements
 alias ls="eza -F --icons -a --color=always --hyperlink always"
 alias lsa="eza -F --icons -a --color=always --hyperlink always -l"
-alias grep="rga"
 
 export PATH="$PATH:$HOME/.dotnet/tools"
 
