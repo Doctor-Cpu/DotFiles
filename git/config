@@ -42,3 +42,6 @@
 
 [url "ssh://git@gitlab.com/"]
   insteadOf = https://gitlab.com/
+
+[url "ssh://aur@aur.archlinux.org/"]
+  insteadOf = https://aur.archlinux.org/
